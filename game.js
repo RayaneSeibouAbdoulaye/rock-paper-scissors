@@ -17,9 +17,9 @@ function getHumanChoice() {
     return reponse;
 }
 
-function playGame() { // la GRANDE boîte : la partie
-    let humanScore = 0; // score humain, DEDANS
-    let computerScore = 0; // score ordi, DEDANS
+function playGame() { 
+    let humanScore = 0; 
+    let computerScore = 0; 
 
     function playRound(choixHumain, choixOrdinateur) {
         if (choixHumain === choixOrdinateur) {
