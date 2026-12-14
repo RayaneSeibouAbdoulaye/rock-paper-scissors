@@ -12,47 +12,36 @@ function getComputerChoice() {
     return "ciseaux";
 }
 
-function getHumanChoice() {
-    const reponse = prompt("pierre, feuille, ciseaux ?");
-    return reponse;
-}
-
-function playGame() { 
-    let humanScore = 0; 
-    let computerScore = 0; 
-
-    function playRound(choixHumain, choixOrdinateur) {
-        if (choixHumain === choixOrdinateur) {
-            console.log("EGALITE 🧑");
-            return;
-        }
-        if (
-            (choixHumain === "pierre" && choixOrdinateur === "ciseaux") ||
-            (choixHumain === "ciseaux" && choixOrdinateur === "feuille") ||
-            (choixHumain === "feuille" && choixOrdinateur === "pierre")
-        ) {
-            humanScore = humanScore + 1;
-            console.log("Victoire 😎");
-        } else {
-            computerScore = computerScore + 1;
-            console.log("Desolé 😒");
-        }
-
+function playRound(choixHumain, choixOrdinateur) {
+    if (choixHumain === choixOrdinateur) {
+        ecran.textContent = "Egalité 🧑";
+        return;
     }
-
-    playRound(getHumanChoice(), getComputerChoice()); // tour 1
-    playRound(getHumanChoice(), getComputerChoice()); // tour 2
-    playRound(getHumanChoice(), getComputerChoice()); // tour 3
-    playRound(getHumanChoice(), getComputerChoice()); // tour 4
-    playRound(getHumanChoice(), getComputerChoice()); // tour 5
-
-
-    if (humanScore > computerScore) {
-        console.log("TU gagnes la partie ! 🏆");
-    } else if (computerScore > humanScore) {
-        console.log("L'ordinateur gagne 🤖");
+    if (
+        (choixHumain === "pierre" && choixOrdinateur === "ciseaux") ||
+        (choixHumain === "ciseaux" && choixOrdinateur === "feuille") ||
+        (choixHumain === "feuille" && choixOrdinateur === "pierre")
+    ) {
+        humanScore = humanScore + 1;
+        ecran.textContent = "Victoire 😎";
     } else {
-        console.log("Égalité parfaite 🤝")
+        computerScore = computerScore + 1;
+        ecran.textContent = "Desolé 😒";
     }
+
+
 }
-playGame();
+
+const boutonPierre = document.querySelector('#pierre');
+boutonPierre.addEventListener('click', function () {
+    playRound('pierre', getComputerChoice());
+});
+const boutonPapier = document.querySelector('#papier');
+boutonPapier.addEventListener('click', function () {
+    playRound('feuille', getComputerChoice());
+})
+const boutonCiseaux = document.querySelector('#ciseaux');
+boutonCiseaux.addEventListener('click', function () {
+    playRound('ciseaux', getComputerChoice());
+})
+const ecran = document.querySelector('#resultats');
