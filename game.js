@@ -29,19 +29,27 @@ function playRound(choixHumain, choixOrdinateur) {
         ecran.textContent = "Desolé 😒";
     }
 
+}
 
+function afficherScore() {
+    zoneScore.textContent = "Toi : " + humanScore + " | Ordinateur : " + computerScore;
 }
 
 const boutonPierre = document.querySelector('#pierre');
 boutonPierre.addEventListener('click', function () {
     playRound('pierre', getComputerChoice());
+    afficherScore();
 });
 const boutonPapier = document.querySelector('#papier');
 boutonPapier.addEventListener('click', function () {
     playRound('feuille', getComputerChoice());
+    afficherScore();
 })
 const boutonCiseaux = document.querySelector('#ciseaux');
 boutonCiseaux.addEventListener('click', function () {
     playRound('ciseaux', getComputerChoice());
+    afficherScore();
 })
 const ecran = document.querySelector('#resultats');
+const zoneScore = document.querySelector('#score');
+afficherScore();
