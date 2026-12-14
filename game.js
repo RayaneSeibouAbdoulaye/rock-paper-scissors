@@ -12,7 +12,12 @@ function getComputerChoice() {
     return "ciseaux";
 }
 
+
 function playRound(choixHumain, choixOrdinateur) {
+    if (humanScore >= 5 || computerScore >= 5) {
+        return;
+    }
+
     if (choixHumain === choixOrdinateur) {
         ecran.textContent = "Egalité 🧑";
         return;
@@ -39,17 +44,28 @@ const boutonPierre = document.querySelector('#pierre');
 boutonPierre.addEventListener('click', function () {
     playRound('pierre', getComputerChoice());
     afficherScore();
+    verifierFin();
 });
 const boutonPapier = document.querySelector('#papier');
 boutonPapier.addEventListener('click', function () {
     playRound('feuille', getComputerChoice());
     afficherScore();
+    verifierFin();
 })
 const boutonCiseaux = document.querySelector('#ciseaux');
 boutonCiseaux.addEventListener('click', function () {
     playRound('ciseaux', getComputerChoice());
     afficherScore();
+    verifierFin();
 })
 const ecran = document.querySelector('#resultats');
 const zoneScore = document.querySelector('#score');
 afficherScore();
+
+function verifierFin() {
+    if (humanScore >= 5) {
+        ecran.textContent = "TU GAGNES LA PARTIE 🏆";
+    } else if (computerScore >= 5) {
+        ecran.textContent = "L'ORDINATEUR GAGNE 🤖";
+    }
+}
