@@ -62,10 +62,22 @@ const ecran = document.querySelector('#resultats');
 const zoneScore = document.querySelector('#score');
 afficherScore();
 
+const boutonRejouer = document.querySelector('#rejouer');
+boutonRejouer.addEventListener('click', function () {
+    rejouer();
+});
+
 function verifierFin() {
     if (humanScore >= 5) {
         ecran.textContent = "TU GAGNES LA PARTIE 🏆";
     } else if (computerScore >= 5) {
         ecran.textContent = "L'ORDINATEUR GAGNE 🤖";
     }
+}
+
+function rejouer() {
+    humanScore = 0;
+    computerScore = 0;
+    ecran.textContent = "Nouvelle partie !";
+    afficherScore();
 }
